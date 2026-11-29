@@ -5,7 +5,10 @@
 > that justifies each item, the editable surface to change, and a rough effort. Living doc -
 > update the snapshot date and check items off as they ship.
 
-**Last updated:** 2026-10-28 (maintainer decisions: GATE 3 framed with an at-a-glance summary
+**Last updated:** 2026-11-29 (status-snapshot recount against the tree: the catalog-size,
+axis-breadth, sample-depth, tests, ADR and GATE 1 rows, each tagged with that date in the
+table; a leak-check defect recorded in S3).
+Previous pass 2026-10-28 (maintainer decisions: GATE 3 framed with an at-a-glance summary
 and closed; schema custom domain declined and the unused `reviewed` enum value kept; the
 status snapshot's `stable` count corrected to `machine-verified` after ADR 0021). Previous
 pass 2026-08-06: accuracy pass on the status snapshot and the gate table after v0.8.0 through
