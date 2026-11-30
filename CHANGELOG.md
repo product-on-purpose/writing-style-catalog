@@ -97,10 +97,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   single words of either entry's id and name, five characters or longer. It looks at the title
   only: self-naming lives there, while `notes` and `letter` occur throughout ordinary prose and
   scanning for them everywhere would refuse most of the catalog for no gain.
-  Together the two fixes make the check stricter, and honestly so: across the catalog, 89 of the
-  118 entries have at least one anchor topic on which their declared pair can be judged blind,
-  and 937 of the 1,416 (pair, topic) cells are usable. The 29 entries that have none are mostly
+  Together the two fixes make the check stricter, and honestly so: across the catalog, 92 of the
+  121 entries have at least one anchor topic on which their declared pair can be judged blind,
+  and 972 of the 1,452 (pair, topic) cells are usable. The 29 entries that have none are mostly
   ceremonial, contemplative and document formats, which name themselves in their own titles.
+- **The heading leak check refused a title that named nothing.** A single id word inside a
+  hyphenated compound is ordinary prose, not an entry naming itself, so the heading check now
+  ignores a match that sits directly against a hyphen. The case that found it: the `definitional`
+  render on `async-standups` opens `# What an async-first standup is`, where `first` is a token of
+  `first-principles-derivation`, which made that whole topic unmeasurable for the new style entry.
+  Across declared pairs the exemption recovers two cells and loses none, both on
+  `blog-post-long-form` against `customer-story`, whose render is titled "Zero Customer-Facing
+  Incidents" - a weaker false positive than `async-first`, and still a compound rather than a
+  format naming itself. Both shapes that have actually leaked still fail: `# Standup - Ana,
+  2026-05-14` writes its dash with spaces, and `# ADR-0023` is caught by the whole-id check, which
+  is separate and stays strict. The five-character token floor is unchanged on purpose - raising it
+  to six would also drop `elder`, `coach`, `toast`, `email`, `notes` and `study`, which are the
+  words a self-naming title uses, trading a visible refusal for a silent leak.
 - **CONTRIBUTING.md showed frontmatter the schema rejects.** Its example used `version`,
   `created`, `author`, and plural axis values, and omitted `tells`, `anti_patterns`, and
   `failure_modes`. It now matches `schemas/entry.universal.schema.json`.

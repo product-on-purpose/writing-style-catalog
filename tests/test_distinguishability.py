@@ -391,6 +391,57 @@ def test_the_daily_standup_render_is_refused_rather_than_judged():
         )
 
 
+def test_find_heading_leaks_ignores_a_token_inside_a_hyphenated_compound():
+    """`async-first` is prose, not `first-principles-derivation` self-naming.
+
+    The real case: the `definitional` render on `async-standups` opens
+    `# What an async-first standup is`. Before the exemption, that heading made
+    the whole topic unmeasurable for every entry whose id contains `first`.
+    """
+    tokens = D._heading_tokens(
+        "first-principles-derivation", {"name": "First-Principles Derivation"}
+    )
+    assert D.find_heading_leaks("# What an async-first standup is\n\nBody.\n", tokens) == []
+
+
+def test_find_heading_leaks_ignores_a_token_a_hyphen_follows():
+    """The exemption is symmetric: a trailing hyphen is the same compound."""
+    tokens = D._heading_tokens("daily-standup", {"name": "Daily Standup"})
+    assert D.find_heading_leaks("# The standup-adjacent problem\n", tokens) == []
+
+
+def test_find_heading_leaks_still_catches_a_token_beside_a_spaced_dash():
+    """A spaced dash is punctuation, not a compound, so the hit stands.
+
+    This is the shape that actually leaked - `# Standup - Ana, 2026-05-14` - so
+    the exemption must not reach it. Without this pin, widening the hyphen rule
+    to any nearby dash would silently reopen that leak.
+    """
+    tokens = D._heading_tokens("daily-standup", {"name": "Daily Standup"})
+    assert D.find_heading_leaks("# Standup - Ana, 2026-05-14\n", tokens) == ["standup"]
+
+
+def test_find_heading_leaks_catches_a_second_clean_use_of_an_exempted_token():
+    """One hyphenated use does not excuse a bare use in the same heading."""
+    tokens = D._heading_tokens("daily-standup", {"name": "Daily Standup"})
+    assert D.find_heading_leaks("# The async-standup standup\n", tokens) == ["standup"]
+
+
+def test_the_async_standups_topic_is_measurable_again():
+    """End to end against the real catalog, not a synthetic heading.
+
+    The axis-rebalance run reported this exact call as refused. It names
+    nothing, so it must build. The neighbor here is passed explicitly rather
+    than declared: `first-principles-derivation` declares `classical-argument`,
+    and the reported false positive was on the pair against `definitional`.
+    """
+    id_map = D.load_catalog()
+    trial = D.build_trial(
+        "first-principles-derivation", "definitional", "async-standups", id_map, order_seed=0
+    )
+    assert sorted(trial.mapping) == ["A", "B"]
+
+
 def test_prepare_emits_machine_readable_packets(capsys):
     rc = D.main([
         "prepare", "--entry", "narrative-case-study",
