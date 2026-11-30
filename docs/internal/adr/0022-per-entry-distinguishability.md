@@ -8,8 +8,8 @@ supersedes_context: >
   `distinguishability` score that `adherence-gate-spec.md` already specifies as a Gate 1 output
   ("a recomputed per-entry distinguishability score written to frontmatter") and that frontier
   idea 1 of scaling-the-library-100x.md ranks first among the unbuilt ideas. Governed by ADR
-  0019's change-class policy; classified below as class B, with the one place that classification
-  is arguable stated and tested rather than assumed.
+  0019's change-class policy; ruled class B on 2026-11-30 by an amendment to ADR 0019, with the
+  one place that classification was arguable stated and tested rather than assumed.
 related:
   - docs/internal/adr/0019-schema-freeze-and-change-policy.md
   - docs/internal/adr/0020-versioned-schema-ids.md
@@ -25,9 +25,14 @@ related:
 ## Status
 
 **Proposed (2026-11-26).** Not in effect. The schema is frozen by ADR 0019, so the field it
-describes exists nowhere yet: no schema and no `ENTRY.md` was changed in the change that added
-this document. Ratification is the maintainer's, and decision 4 and decision 6 are the two that
-genuinely need a person rather than a reading.
+describes exists nowhere yet: no schema and no `ENTRY.md` has been changed by this document or by
+the ruling below. Ratification is the maintainer's.
+
+**Decision 3 (the ADR 0019 change class) was ruled on 2026-11-30: class B**, with the policy
+amended rather than read. The amendment lives in ADR 0019 as "Amendment (2026-11-30): declaring a
+new optional property on an open schema"; decision 3 here is the argument behind it, counter-case
+included. **Decision 4 and decision 6 remain open**, and they are the two that genuinely need a
+person rather than a reading. The document stays `Proposed` until they are answered.
 
 ## Context
 
@@ -241,11 +246,15 @@ operative sentence:
 > shape may stop validating. Only documents that squatted the key are affected, and they relied on
 > no contract.
 
-`tests/test_schema_change_policy.py` gains a synthetic test pinning that premise, in the same
-style as the tests that pin class A, so the reasoning is auditable rather than remembered.
+`tests/test_schema_change_policy.py` carries two synthetic tests pinning that premise, in the
+same style as the tests that pin class A, so the reasoning is auditable rather than remembered:
+`test_declaring_a_new_optional_property_keeps_conforming_documents_valid` and
+`test_declaring_a_new_optional_property_rejects_a_document_that_squatted_the_key`. A third,
+`test_no_frozen_schema_restricts_additional_properties`, pins the open-schema condition the
+amendment depends on across all six frozen schemas.
 
-**Cost if ratified as class B:** a minor version bump and a `CHANGELOG` note. No entry migration
-and no contract-version bump.
+**Cost of the ruling:** a minor version bump and a `CHANGELOG` note when the field is applied. No
+entry migration and no contract-version bump.
 
 ### 4. The field does not gate `review_status`, and this contradicts the gate spec
 
