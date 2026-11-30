@@ -176,15 +176,19 @@ optional property on a per-axis schema - as "a class B change followed later by 
 tightening".
 
 **Check 2 - keywords used inside the new object.** The sub-schema uses `type`, `enum`, `minimum`,
-`maximum`, `required`, `properties` and `pattern`, all introducing assertions on a property that
-does not exist yet rather than narrowing one that does. It deliberately avoids `format`, which ADR
-0019 names class C by keyword; the date is a `pattern` instead, which also makes it assertive
-across drafts rather than optional-by-convention. It adds no `$ref`, no `$defs`, and no
-`additionalProperties`.
+`maximum`, `minLength`, `required`, `properties` and `pattern`, all introducing assertions on a
+property that does not exist yet rather than narrowing one that does. It deliberately avoids
+`format`, which ADR 0019 names class C by keyword; the date is a `pattern` instead, which also
+makes it assertive across drafts rather than optional-by-convention. It adds no `$ref`, no
+`$defs`, and no `additionalProperties`.
 
 **Check 3 - the open-schema edge, which is real.** No schema in this repository sets
-`additionalProperties: false` or `unevaluatedProperties`, which was verified by grep and then by
-validating synthetic documents through the registry `validate.py` actually builds. The result:
+`additionalProperties: false` or `unevaluatedProperties`. That was verified three ways: by grep,
+by a parametrized test over all six frozen schemas
+(`test_no_frozen_schema_restricts_additional_properties`), and on 2026-11-30 by injecting the
+appendix sub-schema into an in-memory copy of `entry.universal` and revalidating every entry
+through the registry `validate.py` actually builds. All 121 entries kept their verdict, and the
+four rows below are that run's output rather than a synthetic illustration:
 
 | Document | Today | After declaring the typed optional property |
 |---|---|---|
@@ -199,14 +203,34 @@ compatibility test says either direction is a compatibility event, and its tie-b
 default is C.
 
 **Recommended ruling: class B anyway, for a reason that generalises.** Every schema in this
-repository is open, so on the strict reading *no* new property could ever be class B, and class B
-would be dead law in the only repository it governs - which contradicts ADR 0019's own worked
-example. The documents the edit removes from the accepted set are documents that use a key the
-contract never defined, with a shape that never meant anything. Treating those as protected
-compatibility would freeze the namespace, not the contract.
+repository is open, so on the strict reading *no* new optional property could ever be class B
+here. That does not kill class B outright - the widened-`enum` limb survives, and ADR 0021 used
+it - but it makes the new-property limb unreachable in the only repository the policy governs,
+which contradicts ADR 0019's own worked example. The documents the edit removes from the accepted
+set are documents that use a key the contract never defined, with a shape that never meant
+anything. Treating those as protected compatibility would freeze the namespace, not the
+contract.
+
+**The counter-case deserves stating, because it is not weak.** Under ADR 0019 exactly as written
+the answer is C: the edit changes the verdict on a conceivable document, the compatibility test
+calls either direction an event, and the tie-breaker sends unclear to C. ADR 0021's precedent was
+strictly additive - widening an enum only adds documents - so it does not actually reach a change
+that subtracts. And the amendment below is not a carve-out for this field: because every schema
+here is open, it widens the new-property limb of class B for every future additive property on
+every schema. That is the intended effect, but "the default is C" exists precisely to stop general
+loosenings arriving attached to specific cases. A ruling of C costs a `v2` contract path, a `v1`
+snapshot under `schemas/contracts/v1/` in the same PR, and both versions served indefinitely under
+ADR 0020 decision 1; pre-1.0 it costs the same minor bump as class B, so the expense is the
+permanent dual-contract obligation rather than the version number.
 
 **So the ruling needs a one-sentence amendment to ADR 0019 rather than a silent reading**, and
-this ADR proposes it as part of ratification:
+this ADR proposes it as part of ratification. The mechanism is not improvised: ADR 0019 already
+carries an `##### Amendment (2026-07-30)` subsection defining what "major bump" means pre-1.0, and
+`git log -S` puts it in commit `678e432` - the same commit as ADR 0020, the change that needed it.
+So the amendment belongs in ADR 0019's own text, landing in the PR that ratifies this ADR, rather
+than as a reading asserted here. ADR 0020's caution against "reinterpreting a policy inside the
+first change it governs" is a caution against the latter, which is why it wrote its amendment into
+ADR 0019 instead:
 
 > Class B also covers declaring a new optional property on a schema that does not restrict
 > additional properties, even though a document that already used that key with an undeclared
