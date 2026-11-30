@@ -5,7 +5,10 @@
 > that justifies each item, the editable surface to change, and a rough effort. Living doc -
 > update the snapshot date and check items off as they ship.
 
-**Last updated:** 2026-10-28 (maintainer decisions: GATE 3 framed with an at-a-glance summary
+**Last updated:** 2026-11-29 (status-snapshot recount against the tree: the catalog-size,
+axis-breadth, sample-depth, tests, ADR and GATE 1 rows, each tagged with that date in the
+table; a leak-check defect recorded in S3).
+Previous pass 2026-10-28 (maintainer decisions: GATE 3 framed with an at-a-glance summary
 and closed; schema custom domain declined and the unused `reviewed` enum value kept; the
 status snapshot's `stable` count corrected to `machine-verified` after ADR 0021). Previous
 pass 2026-08-06: accuracy pass on the status snapshot and the gate table after v0.8.0 through
@@ -83,28 +86,30 @@ mechanical one; flagged here, not assumed.
 
 ## Status snapshot
 
-| Area | State (verified 2026-08-06) |
+Rows tagged **(re-checked 2026-11-29)** were counted from the repository at commit `2fa1116` on that date. Every other row carries its earlier 2026-08-06 or 2026-10-28 check and was not re-verified in this pass.
+
+| Area | State |
 |---|---|
-| Catalog size | **118 entries**: 16 Voice, 15 Tone, 15 Style, 72 Format. 98 `machine-verified` + 20 `draft` (the Hold-20 formats), 0 `stable` ([ADR 0021](adr/0021-honest-middle-review-status.md)). |
-| Axis breadth | Uneven: Format is 72 while Tone and Style are 15 each and Voice is 16, all machine-verified since the `marketer` promotion on 2026-10-28. |
+| Catalog size | **121 entries**: 17 Voice, 16 Tone, 16 Style, 72 Format. 98 `machine-verified` + 23 `draft`, 0 `stable` ([ADR 0021](adr/0021-honest-middle-review-status.md)). The 23 drafts are the Hold-20 formats plus one new entry each on Voice, Tone and Style. **(re-checked 2026-11-29)** |
+| Axis breadth | Uneven: Format is 72 while Voice is 17 and Tone and Style are 16 each. Counting only what ships, Format is 52 against 16 Voice and 15 each on Tone and Style, because the newest entry on each of those three axes is still `draft`. **(re-checked 2026-11-29)** |
 | Adherence result | 8/8 blind; 2 "dramatic", 4 "clear", **2 "subtle"**, 0 "identical". The two "subtle" pairs now have written-up diff-pairs on `service-database-choice`. |
 | Composition | **Conflict-aware since v0.3.0** (S1 / ADR 0016): cross-checks `avoid_with`/`pairs_well_with`, applies voice -> tone -> style -> format precedence, warns without hard-blocking. |
 | Diff-pair coverage | **158 pairs across all 12 topics**, every one carrying authored commentary. async-standups 60, a-hard-year 32, thanking-a-mentor 32, morning-routine 6, and 3-4 on each of the remaining eight, which were covered 2026-07-31 on the reasoning that a first pair on an uncovered topic teaches more than the 61st on `async-standups`. |
-| Sample depth | **1,207 worked examples across 12 anchor topics.** Gate 2 requires every `stable` entry to render on all 12. |
+| Sample depth | **1,212 vertical renders across 12 anchor topics**, from exactly 101 entries carrying exactly 12 each: 1,176 belong to the 98 shipped entries and 36 to the three new drafts. The Hold-20 formats have no renders. Beside them sit 29 horizontal renders (43 files in `examples/horizontal-slices` less 14 recipe `README.md` files) and 158 diff-pairs. Gate 2 in `tools/validate.py` requires all 12 topics of every entry at an admitted status (`machine-verified`, `stable` or `reference-quality`), not of `stable` alone. **(re-checked 2026-11-29)** |
 | Skills | Three: `writing-instruction-builder`, `style-profile`, `entry-recommender`. |
 | Adherence gate | Deterministic foundation done; judge architecture validated on free infra (`_agent-context/gate-pilot/CALIBRATION.md`). Not yet a CI gate. |
 | Schema | **Frozen** as of ADR 0019 (6 of 7 schemas; `diff-pair` excluded and served from `/schemas/experimental/`). Change classes A/B/C defined. `$id` serves from a versioned contract path as of ADR 0020, so it no longer tracks `main`. The URIs stay tied to the org and the Pages path: a custom domain was **declined** on 2026-10-28 (see [`schema-custom-domain-brief.md`](schema-custom-domain-brief.md)), so copy says "versioned and pinnable", never "permanent". |
 | Axis framing | **Four-axis, canonical** as of ADR 0018, with a 16-test regression guard. |
 | Marketplace | Listed in `product-on-purpose/agent-plugins`, pinned to the latest release tag; install resolves. The pin is authoritative there, not here (re-pin is runbook step 15), because a version copied into this table has drifted five releases before. |
-| Tests | 282 passing: 264 Python (`pytest`) + 18 node (`node --test tests/gen-site.test.mjs`). |
-| ADRs | 20. |
+| Tests | 352 passing: 315 Python (`pytest`) + 37 node, which is 22 in `tests/gen-site.test.mjs` and 15 in `tests/agentic-harness.test.mjs`. The node suites run as named files, because `node --test tests/` fails on this layout. **(re-checked 2026-11-29)** |
+| ADRs | 21, all Accepted. ADR 0022 (per-entry distinguishability) is proposed in a pull request and is not counted here. **(re-checked 2026-11-29)** |
 | CI | Node 24; validate + validate-plugin + build-site + CodeQL + release automation. Dependency provenance (`npm audit signatures`) enforced at PR time since 2026-07-29. |
 
 ### v1.0 readiness gates (launch trigger, from the marketing plan)
 
 | Gate | State |
 |---|---|
-| GATE 1 - reviewed catalog (`review_status` honestly promoted) | **REFRAMED 2026-09-23 by [ADR 0021](adr/0021-honest-middle-review-status.md).** The launch condition is now "every entry carries a status that is true", which holds: 98 entries are `machine-verified` (every enforced check passes, not yet maintainer-read) and 20 are `draft` (the Hold-20 in [`stream-b-promotion-proposal.md`](release-plans/stream-b-promotion-proposal.md)). Counts checked 2026-11-14; the marketer voice joined the 98 in v0.15.0. The reading itself continues as background work and is NOT done: 0 of the 98 rows in [`review-ledger.md`](review-ledger.md) carry a decision. Each read entry moves to `stable` via `python tools/promote.py --reviewed <id>`. |
+| GATE 1 - reviewed catalog (`review_status` honestly promoted) | **REFRAMED 2026-09-23 by [ADR 0021](adr/0021-honest-middle-review-status.md).** The launch condition is now "every entry carries a status that is true", which holds: 98 entries are `machine-verified` (every enforced check passes, not yet maintainer-read) and 23 are `draft` (the Hold-20 in [`stream-b-promotion-proposal.md`](release-plans/stream-b-promotion-proposal.md), plus one new entry each on Voice, Tone and Style). Counts re-checked 2026-11-29; the marketer voice joined the 98 in v0.15.0, and the three new entries were added as drafts afterwards. The reading itself continues as background work and is NOT done: 0 of the 98 rows in [`review-ledger.md`](review-ledger.md) carry a decision. Each read entry moves to `stable` via `python tools/promote.py --reviewed <id>`. |
 | GATE 2 - schema frozen | **GREEN** 2026-07-29 (ADR 0019). |
 | GATE 3 - proof captured (citable adherence artifact) | **GREEN** 2026-10-28. The citable artifact is published at [`concepts/adherence-evidence/`](https://product-on-purpose.github.io/writing-style-catalog/concepts/adherence-evidence/). The maintainer framing decision R5 assigns to the human was made on 2026-10-28: the page keeps its chronological body and opens with an at-a-glance summary of all three results (8 of 8, 18 of 18, and 3 of 3 caricatures rejected), so the negative control and its sample size sit above the fold without the page leading on a sample of three. The paid second generator tier buys cross-model robustness, which R5 calls the *ideally*, not the requirement. An earlier "blocked on a paid tier" reading of this row came from conflating these gates with the adherence gate's own Gate 1/2/3 measurement properties in `_agent-context/gate-pilot/CALIBRATION.md`; they are unrelated numbering. |
 | GATE 4 - consistent model story | **GREEN** 2026-07-29 (ADR 0018). |
@@ -308,6 +313,19 @@ server exposes the guaranteed behavior, not the naive concatenation.
 - **`review_status` governance** - new entries must start at `draft`, not `stable`; the
   60-entry seed set is the reviewed `stable` baseline (already documented in `CLAUDE.md` /
   `AGENTS.md`). Keep enforcing this on new contributions.
+- **The band harness's leak check rejects common English words** (found 2026-11-27,
+  reproduced on `main` at `2fa1116`). `_HEADING_TOKEN_MIN` is 5 in
+  `tools/distinguishability.py`, so every token of five or more letters in an entry id counts
+  as distinctive. The ordinary word "first" therefore identifies
+  `first-principles-derivation`, and any neighbor render whose first heading contains it is
+  refused as a leak:
+  `python tools/distinguishability.py prepare --entry first-principles-derivation --neighbor
+  definitional --topics async-standups` fails with `'first' in its first heading`. The check
+  is doing its job in the wrong direction: it costs usable anchor topics and names nothing,
+  so the cure is a stop list of common words or a token rarity test rather than a longer
+  minimum. Not urgent, because the affected pairings have other topics, but it will bite
+  again on any entry id built from everyday words. Owned by whoever picks up
+  `tools/distinguishability.py` next.
 
 ### S4 (P2) - Entry recommender skill - SHIPPED 2026-07-03 (v0.6.0)
 Given a described writing situation, recommends a voice+tone+style+format combination from the
