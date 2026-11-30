@@ -313,19 +313,23 @@ server exposes the guaranteed behavior, not the naive concatenation.
 - **`review_status` governance** - new entries must start at `draft`, not `stable`; the
   60-entry seed set is the reviewed `stable` baseline (already documented in `CLAUDE.md` /
   `AGENTS.md`). Keep enforcing this on new contributions.
-- **The band harness's leak check rejects common English words** (found 2026-11-27,
-  reproduced on `main` at `2fa1116`). `_HEADING_TOKEN_MIN` is 5 in
+- **The band harness's leak check rejected common English words** - FIXED 2026-11-30 in
+  PR #202 (heading leak check and hyphenated compounds). `_HEADING_TOKEN_MIN` is 5 in
   `tools/distinguishability.py`, so every token of five or more letters in an entry id counts
-  as distinctive. The ordinary word "first" therefore identifies
-  `first-principles-derivation`, and any neighbor render whose first heading contains it is
-  refused as a leak:
+  as distinctive. The ordinary word "first" therefore identified
+  `first-principles-derivation`, and any neighbor render whose first heading contained it was
+  refused as a leak. The case came from the axis-rebalance run, where the `definitional`
+  render on `async-standups` opens `# What an async-first standup is`. The fix ignores a match
+  that sits directly against a hyphen, because one id word inside a hyphenated compound is
+  ordinary prose rather than an entry naming itself. The repro
   `python tools/distinguishability.py prepare --entry first-principles-derivation --neighbor
-  definitional --topics async-standups` fails with `'first' in its first heading`. The check
-  is doing its job in the wrong direction: it costs usable anchor topics and names nothing,
-  so the cure is a stop list of common words or a token rarity test rather than a longer
-  minimum. Not urgent, because the affected pairings have other topics, but it will bite
-  again on any entry id built from everyday words. Owned by whoever picks up
-  `tools/distinguishability.py` next.
+  definitional --topics async-standups` now builds a packet instead of raising.
+  **Keep the reasoning, because it generalises.** When this was logged on 2026-11-29 the
+  proposed cure was a stop list or a token rarity test, and raising the minimum to 6 looked
+  like the lazy alternative. It is worse than lazy: a floor of 6 also drops `elder`, `coach`,
+  `toast`, `email`, `notes` and `study` from the check, which are the words a self-naming
+  title actually uses. That trades a visible refusal for a silent leak, and a blinding guard
+  should fail loudly rather than quietly. The floor stays at 5 and the code says why.
 
 ### S4 (P2) - Entry recommender skill - SHIPPED 2026-07-03 (v0.6.0)
 Given a described writing situation, recommends a voice+tone+style+format combination from the
