@@ -39,7 +39,7 @@ instrument rather than a well-written list, and it is cited in launch copy, in t
 documents, and in the README's claim that the distinctions are real.
 
 It is also a photograph. It was taken at 60 entries, with strong models at both ends, on eight
-pairs. Today the catalog holds 118 entries. **No individual entry carries a number.** Nothing
+pairs. Today the catalog holds 121 entries. **No individual entry carries a number.** Nothing
 recomputes when an entry is edited. If a future edit to `senior-consultant` collapsed it toward
 `pragmatic-architect`, every automated check in the repository would still pass: `validate.py`
 checks shape, substance of the pedagogical fields, referential integrity, and sample counts, and
@@ -132,15 +132,15 @@ Three choices inside that table are the substance, not formatting:
 
 No entry gets a placeholder, an empty object, or a `null`.
 
-118 entries carry nothing today and most will carry nothing for a long time; the field appears
+121 entries carry nothing today and most will carry nothing for a long time; the field appears
 on an entry when a run has produced a number for it.
 
 **Absence is also the honest state for 29 entries that cannot be measured at all from the
 renders in the repository.** The blind test needs two passages that do not name their own
 entry, and format renders name their format in their title: `# ADR-0023: ...`,
-`# Standup - Ana, ...`. Under the leak checks as corrected by PR #198, 89 of the 118 entries
-have at least one anchor topic on which their declared pair is judgeable, and 937 of the 1,416
-(pair, topic) cells survive. The 29 with none are almost all ceremonial, contemplative and
+`# Standup - Ana, ...`. Under the leak checks as corrected by PR #198 and PR #202, 92 of the
+121 entries have at least one anchor topic on which their declared pair is judgeable, and 972 of
+the 1,452 (pair, topic) cells survive. The 29 with none are almost all ceremonial, contemplative and
 document formats. For those the field waits on renders that do not name themselves, or on a
 protocol that masks the term instead of refusing the packet - and masking alters the prose
 under measurement, so it is a decision the maintainer should make rather than a fix an agent
@@ -283,8 +283,8 @@ trigger's subject, so it has to answer it rather than inherit it.
 The answer splits the thing the trigger names:
 
 - **Producing a band, by hand, per entry, stays free.** The harness generates nothing and the judge
-  is an in-session subagent. The first run cost zero. Populating the **89** entries that have a
-  judgeable topic is on the order of 89 to 178 subagent judge calls, hand-driven in batches -
+  is an in-session subagent. The first run cost zero. Populating the **92** entries that have a
+  judgeable topic is on the order of 92 to 184 subagent judge calls, hand-driven in batches -
   large, but the same kind of work the breadth waves already did for free. The other 29 cannot
   be populated from today's renders at any price; see decision 2.
 - **Keeping every band current does not stay free.** Recomputing on edit, on a neighbor's edit, and
@@ -356,16 +356,21 @@ change forward.
   trials looks like certainty and is not. Decision 1 forces `trials` into the object and decision 7
   forces the conditional framing onto every surface, but a number on a page invites misreading in a
   way prose does not.
-- **The band is the softest part of the measurement.** It moved under presentation order in the
-  first run. Recording the floor is a mitigation, not a fix; characterising that variance is
-  genuinely unfinished work.
+- **The band is the softest part of the measurement, though the topic moves it more than the
+  order does.** It moved under presentation order in one of the four pairs of the first run. A
+  second, independent run then found it order-stable in all twelve of its (pair, topic) cells
+  (`_local/measurement-layer/`, from the Voice/Tone/Style rebalance). So order sensitivity is real
+  but not the rule, and the two runs agree on the larger source of variance: the same pair lands in
+  different bands on different anchor topics. Recording the floor is a mitigation, not a fix;
+  characterising that variance is genuinely unfinished work, and the second run points at which
+  variable to spend calls on - more topics rather than more orders.
 - **Measuring from committed renders measures the phrasing as it stood when the render was made.**
   One pair in the first run drew its passages from generator waves months apart, and every render
   used predates the run by months. `measured_on` and `generator_model` make the staleness
   visible; they do not remove it.
 - **The field cannot be produced for every entry from the renders in the repository.** Under the
-  leak check as corrected by PR #198, 89 of the 118 entries have at least one anchor topic on
-  which their declared pair can be judged blind; the other 29 are almost all ceremonial,
+  leak check as corrected by PR #198 and PR #202, 92 of the 121 entries have at least one anchor
+  topic on which their declared pair can be judged blind; the other 29 are almost all ceremonial,
   contemplative and document formats whose prose names the format, `eulogy` and `adr` among them.
   For those, the field waits on renders that do not name themselves, or on a protocol that masks
   the term instead of refusing the packet.
@@ -375,11 +380,14 @@ change forward.
 
 ### Neutral
 
-- **The band scale is only partly calibrated at both ends.** The gate pilot's near-duplicate probe
-  produced `subtle` deliberately, and the first band-harness run produced `clear` and `dramatic`
-  but no `subtle` and no `identical`. So the top of the scale is now observed, the bottom is
-  observed only under a probe designed to force it, and no production run has yet produced the
-  band that would matter most.
+- **The band scale is calibrated everywhere except `identical`.** The gate pilot's near-duplicate
+  probe produced `subtle` deliberately, and the first band-harness run produced `clear` and
+  `dramatic` but neither of the two lower bands. A second run has since produced `subtle` without
+  being aimed at it: the `grateful` tone has a `subtle` floor against both of its declared
+  neighbours, `celebratory` and `warm`, at 4/4 attribution each. So three of the four bands are now
+  observed in ordinary use, and only `identical` has never been seen outside a forced probe. That
+  matters for decision 4: `subtle` is the band the adherence-gate spec routes to mandatory human
+  review, and it now has a real occupant rather than a hypothetical one.
 - `tools/gate_pilot.py` stays as it is. Its judge prompt offers three bands and cannot emit
   `dramatic`; it remains the calibrated instrument for N-way admission, and the field's producer is
   a separate module.

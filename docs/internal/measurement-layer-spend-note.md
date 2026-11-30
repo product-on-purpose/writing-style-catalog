@@ -1,5 +1,5 @@
 ---
-title: What the paid half of the measurement layer would cost at 118 entries
+title: What the paid half of the measurement layer would cost at 121 entries
 status: decision note for the maintainer; nothing in it has been spent
 date: 2026-11-26
 owner: maintainer
@@ -12,14 +12,14 @@ related:
   - tools/distinguishability.py (the free harness, and where the measured token counts come from)
 ---
 
-# What the paid half of the measurement layer would cost at 118 entries
+# What the paid half of the measurement layer would cost at 121 entries
 
 **The answer, first: money is not the constraint.** A full-catalog distinguishability sweep costs
-between **8 cents and $3.26** depending on the judge, or up to about **$14** on the pessimistic
+between **8 cents and $3.34** depending on the judge, or up to about **$14** on the pessimistic
 reasoning-token assumption in section 2, and running all three ideas continuously for a year lands
 between **$10 and a few hundred dollars**. The strategy document's cost table reads in the
-thousands because it was written for a 6,000-entry endpoint with 72,000 samples; at 118 entries
-and 1,176 samples the arithmetic is two orders of magnitude smaller, and this note derives it from
+thousands because it was written for a 6,000-entry endpoint with 72,000 samples; at 121 entries
+and 1,212 samples the arithmetic is two orders of magnitude smaller, and this note derives it from
 measurement rather than reusing those figures.
 
 What the three ideas actually cost is **maintainer time and one unsolved measurement problem.**
@@ -39,7 +39,7 @@ The judge architecture runs at zero marginal cost today and is validated:
   trials across four independent passage pairs, 8 of 8 attributed correctly, **for nothing**.
 
 **So the baseline is not "no measurement". The baseline is a hand-driven sweep at $0.** Populating
-the field on the 89 entries that have a judgeable anchor topic, at two presentations each, is
+the field on the 92 entries that have a judgeable anchor topic, at two presentations each, is
 178 in-session subagent judge calls. That is large for one sitting and it is the same kind of work the breadth
 waves already did free, in batches. Every priced option below has to beat $0-plus-attention, not
 beat nothing.
@@ -55,9 +55,9 @@ single fact, not cost, is what makes these three ideas paid.
 | Judge prompt, per comparison | 5,002 to 14,818 characters, mean 8,542 | **Measured**, over the 10 real prompts of the 2026-11-26 run |
 | Judge prompt in tokens | about 1,250 to 3,700, mean about 2,100 | Estimated from the characters at 4 characters per token; not a tokenizer count |
 | Judge output, visible | the four-field JSON, 700 to 1,200 characters, so about 170 to 300 tokens | **Measured** character count, converted at the same ratio. **A floor, not the billed output** - see the reasoning-token note below |
-| Render body, one passage | mean 2,997 characters, p90 5,297 | **Measured**, over all 1,176 committed renders |
+| Render body, one passage | mean 2,987 characters, p90 5,120 | **Measured**, over all 1,212 committed renders |
 | Render body in tokens | mean about 750, p90 about 1,320 | Estimated at the same ratio |
-| Render prompt (`llm_instruction_phrasing` plus the task) | mean 696 characters of phrasing, so about 250 tokens in | **Measured** phrasing length; the task framing is estimated |
+| Render prompt (`llm_instruction_phrasing` plus the task) | mean 699 characters of phrasing, so about 250 tokens in | **Measured** phrasing length; the task framing is estimated |
 
 **For costing, one judged comparison is 2,200 input tokens and 250 output tokens.** The long tail
 is real: a format pair, where both passages are full structured documents, runs nearly twice the
@@ -71,8 +71,8 @@ prompt and hooks to decompose, which is why it is quoted rather than used.
 
 So treat every output-side figure below as a floor and read it with a sensitivity range: at 10x
 the visible output, 2,500 reasoning-plus-output tokens per comparison, a frontier judged
-comparison costs about **$0.059** rather than $0.0138, and a 236-comparison field sweep costs
-about **$14** rather than $3.26. That is the pessimistic end, and it does not change the
+comparison costs about **$0.059** rather than $0.0138, and a 242-comparison field sweep costs
+about **$14** rather than $3.34. That is the pessimistic end, and it does not change the
 conclusion: a full sweep is still tens of dollars at worst. A `count_tokens` pass plus one real
 API call with usage reporting would replace this range with a number, and that is the first
 thing to do if a budget ever turns on it.
@@ -119,29 +119,29 @@ table because they are the right column once generation moves to another vendor.
 
 ### The graph, measured
 
-Sweep sizes come from the real `confusable_with` graph, not from 118 times one:
+Sweep sizes come from the real `confusable_with` graph, not from 121 times one:
 
-- **118** entries, every one of which declares at least one same-axis confusable neighbor. Only
-  **89** of them, though, have an anchor topic on which that pair can be judged blind from the
-  committed renders: 972 of the 1,416 (pair, topic) cells survive the leak check, and the 29
+- **121** entries, every one of which declares at least one same-axis confusable neighbor. Only
+  **92** of them, though, have an anchor topic on which that pair can be judged blind from the
+  committed renders: 972 of the 1,452 (pair, topic) cells survive the leak check, and the 29
   entries with no usable cell are mostly formats whose prose names the format. A sweep priced
-  below at 118 is therefore an upper bound on what today's renders can actually produce.
-- **132** undirected confusable pairs; **264** directed edges.
-- Mean degree **2.24**, median 2, max 9.
-- The wider Gate 1 adversary set (tree siblings plus confusables) averages **6.95** and peaks at 14.
+  below at 121 is therefore an upper bound on what today's renders can actually produce.
+- **140** undirected confusable pairs; **280** directed edges.
+- Mean degree **2.31**, median 2, max 9.
+- The wider Gate 1 adversary set (tree siblings plus confusables) averages **7.34** and peaks at 15.
 
-Two sweep definitions follow, and they differ by only 12 percent:
+Two sweep definitions follow, and they differ by only 16 percent:
 
 - **Field sweep** - what ADR 0022's field needs: one comparison per entry against its recorded
-  neighbor. 118 pairs, 236 comparisons at two trials.
-- **Graph sweep** - every declared edge measured: 132 pairs, 264 comparisons at two trials.
+  neighbor. 121 pairs, 242 comparisons at two trials.
+- **Graph sweep** - every declared edge measured: 140 pairs, 280 comparisons at two trials.
 
 | Sweep | Comparisons | `gpt-5.6-luna` | Gemini 3.8 Flash | `gpt-5.6-terra` | `gpt-5.6-sol` |
 |---|---|---|---|---|---|
-| Field sweep, 2 trials | 236 | $0.17 | $0.61 | $1.75 | $3.26 |
-| Graph sweep, 2 trials | 264 | $0.20 | $0.68 | $1.95 | $3.64 |
-| Graph sweep, 6 trials | 792 | $0.59 | $2.05 | $5.86 | $10.93 |
-| Tiered: luna screen, sol on 20 percent | 264 + 53 | - | - | - | **$0.93** |
+| Field sweep, 2 trials | 242 | $0.17 | $0.63 | $1.79 | $3.34 |
+| Graph sweep, 2 trials | 280 | $0.20 | $0.72 | $2.08 | $3.87 |
+| Graph sweep, 6 trials | 840 | $0.61 | $2.17 | $6.23 | $11.60 |
+| Tiered: luna screen, sol on 20 percent | 280 + 56 | - | - | - | **$0.98** |
 
 **A full-catalog sweep is a rounding error at every tier.** That is the single most important number
 in this note, and it is why "is it affordable" is the wrong question for all three ideas.
@@ -156,7 +156,7 @@ entry, so it also needs path filters, or Dependabot PRs will spend money judging
 
 **What a run costs.** Not a sweep. Editing entry X invalidates X's own measurement plus the
 measurement of every entry that records X as its neighbor, which is the reverse-edge count: mean
-2.24. So a one-entry PR is about 3.2 pairs, and at two trials about 7 comparisons. Add the frozen
+2.31. So a one-entry PR is about 3.3 pairs, and at two trials about 7 comparisons. Add the frozen
 golden-set regression that failure mode 4 calls for (the original 8 pairs, 16 comparisons) and a
 typical PR run is **about 23 comparisons**.
 
@@ -171,7 +171,7 @@ weekly is the wrong cadence: a ratchet that reports a regression three days afte
 caused it is a report, not a ratchet.
 
 **What the maintainer gets.** The one thing no amount of care substitutes for: quality becomes
-monotonic. A solo maintainer cannot hold 118 entries and a 132-edge neighbor graph in their head,
+monotonic. A solo maintainer cannot hold 121 entries and a 140-edge neighbor graph in their head,
 and the specific accident this prevents is concrete and already named in the backlog - sharpening
 one entry's `confusable_with` block and blurring it against a different neighbor. Today nothing in
 the repository would notice.
@@ -195,20 +195,20 @@ cross-vendor renders are paid generation - the one remaining paid item the gate-
 note already identified. It also needs per-model phrasings, and the shape of that
 change decides its cost. **Literally as the strategy document writes it** - turning
 `llm_instruction_phrasing` from a string into a map - it narrows an existing type, which is
-class C: an ADR, a migration of all 118 entries, and a `schemas/v2` contract path under ADR
+class C: an ADR, a migration of all 121 entries, and a `schemas/v2` contract path under ADR
 0020. **An additive variant field instead** - keeping `llm_instruction_phrasing` as the
 default string and adding an optional `llm_instruction_variants` object beside it - is class B
 by the same reasoning ADR 0022 uses, needs no migration, and leaves every existing consumer
 working. The additive shape is the one to pick, and it removes most of what made idea 3 look
 structurally expensive. What remains expensive is the public commitment, not the schema.
 
-**What a run costs.** Per model family: render 118 entries on one anchor topic, then judge each
+**What a run costs.** Per model family: render 121 entries on one anchor topic, then judge each
 against its neighbor at two trials.
 
 | Per model family | Quantity | Cost |
 |---|---|---|
-| Renders (250 in, 750 out, x118) | 118 | $0.11 at luna, $0.95 at Sonnet-class, $1.89 at Opus-class |
-| Judging (236 comparisons, frontier cross-vendor judge) | 236 | $3.26 |
+| Renders (250 in, 750 out, x121) | 121 | $0.11 at luna, $0.97 at Sonnet-class, $1.94 at Opus-class |
+| Judging (242 comparisons, frontier cross-vendor judge) | 242 | $3.34 |
 | **One family, one topic** | | **about $3.40 to $5.20** |
 | Four families, one topic | | **about $14 to $21** |
 | Four families, all 12 anchor topics | about 5,700 renders, 11,300 comparisons | **about $200** |
@@ -240,8 +240,8 @@ family.
 
 | Scenario | Cost |
 |---|---|
-| One release, judge-only re-sweep (236 comparisons, frontier cross-vendor) | $3.26 |
-| One release, including 118 renders on the new model | about $4 to $5 |
+| One release, judge-only re-sweep (242 comparisons, frontier cross-vendor) | $3.34 |
+| One release, including 121 renders on the new model | about $4 to $5 |
 | 10 releases in a year | **$33 to $50** |
 | Same, on a tiered judge (luna screen, sol on 20 percent) | **about $10** |
 
@@ -301,12 +301,13 @@ that experiment should run before any card is added to any secret store.
 
 ## 7. What is measured and what is estimated
 
-**Measured in this repository, on 2026-11-26:** the catalog size (118 entries), the confusable
-graph (132 undirected pairs, 264 directed edges, mean degree 2.24, max 9), the Gate 1 adversary set
-size (mean 6.95, max 14), judge prompt lengths over 10 real prompts (5,002 to 14,818 characters), the leak-check coverage
-(89 of 118 entries, 972 of 1,416 cells),
-render body lengths over all 1,176 committed renders (mean 2,997 characters, p90 5,297),
-`llm_instruction_phrasing` lengths (mean 696 characters), the 10-of-10 attribution result, and the
+**Measured in this repository, recounted against the tree on 2026-11-30:** the catalog size
+(121 entries), the confusable graph (140 undirected pairs, 280 directed edges, mean degree 2.31,
+median 2, max 9), the Gate 1 adversary set size (mean 7.34, max 15), judge prompt lengths over 10
+real prompts (5,002 to 14,818 characters), the leak-check coverage (92 of 121 entries, 972 of
+1,452 cells), render body lengths over all 1,212 committed renders (mean 2,987 characters, p90
+5,120), `llm_instruction_phrasing` lengths (mean 699 characters), the 8-of-8 attribution result
+over four independent passage pairs, and the
 band's instability under presentation order.
 
 **Fetched on 2026-11-26:** the OpenAI and Google per-token prices, from their pricing pages. The
