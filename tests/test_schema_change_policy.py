@@ -136,11 +136,13 @@ def test_declaring_a_new_optional_property_rejects_a_document_that_squatted_the_
     with a type therefore removes documents from the accepted set, which is the
     direction ADR 0019's compatibility test calls an event in either direction.
 
-    ADR 0022 rules this class B anyway, on the ground that the only documents
+    ADR 0019's "Amendment (2026-11-30): declaring a new optional property on an
+    open schema" rules this class B anyway, on the ground that the only documents
     affected squatted a key the contract never defined. This test pins the
-    premise of that ruling, so the reasoning stays auditable: if a future change
-    closes the schemas with `additionalProperties`, the first assertion fails and
-    the ruling has to be revisited rather than remembered.
+    premise of that amendment, so the reasoning stays auditable: if a future
+    change closes the schemas with `additionalProperties`, the first assertion
+    fails and the amendment has to be reread rather than inherited. ADR 0022
+    decision 3 carries the argument, counter-case included.
     """
     squatter = {**DOC, "measured": "an undeclared shape"}
     assert validates(SYNTHETIC, squatter), (

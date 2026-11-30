@@ -151,7 +151,7 @@ should apply.
 from ADR 0021: 97 entries sat at `machine-verified` with 0 read, and the honest record of that
 was an empty ledger, not a fabricated one.
 
-### 3. ADR 0019 class: **class B**, and here is the part that is arguable
+### 3. ADR 0019 class: **class B**, ruled 2026-11-30, and here is the part that was arguable
 
 Class B is "a new optional property", which this is. The classification was nonetheless checked
 against ADR 0019's own text in the three places it could fail, because a wrong answer here is
@@ -202,14 +202,15 @@ here. A document that squats the key with a junk value validates today and would
 compatibility test says either direction is a compatibility event, and its tie-breaker says the
 default is C.
 
-**Recommended ruling: class B anyway, for a reason that generalises.** Every schema in this
-repository is open, so on the strict reading *no* new optional property could ever be class B
-here. That does not kill class B outright - the widened-`enum` limb survives, and ADR 0021 used
-it - but it makes the new-property limb unreachable in the only repository the policy governs,
-which contradicts ADR 0019's own worked example. The documents the edit removes from the accepted
-set are documents that use a key the contract never defined, with a shape that never meant
-anything. Treating those as protected compatibility would freeze the namespace, not the
-contract.
+**Ruling: class B, decided by the maintainer on 2026-11-30, for a reason that generalises.** The
+amendment below is now part of ADR 0019 rather than a proposal; this section is kept as the
+argument behind it, counter-case included. Every schema in this repository is open, so on the
+strict reading *no* new optional property could ever be class B here. That does not kill class B
+outright - the widened-`enum` limb survives, and ADR 0021 used it - but it makes the new-property
+limb unreachable in the only repository the policy governs, which contradicts ADR 0019's own
+worked example. The documents the edit removes from the accepted set are documents that use a key
+the contract never defined, with a shape that never meant anything. Treating those as protected
+compatibility would freeze the namespace, not the contract.
 
 **The counter-case deserves stating, because it is not weak.** Under ADR 0019 exactly as written
 the answer is C: the edit changes the verdict on a conceivable document, the compatibility test
@@ -223,14 +224,17 @@ snapshot under `schemas/contracts/v1/` in the same PR, and both versions served 
 ADR 0020 decision 1; pre-1.0 it costs the same minor bump as class B, so the expense is the
 permanent dual-contract obligation rather than the version number.
 
-**So the ruling needs a one-sentence amendment to ADR 0019 rather than a silent reading**, and
-this ADR proposes it as part of ratification. The mechanism is not improvised: ADR 0019 already
+**The ruling needed an amendment to ADR 0019 rather than a silent reading**, and that
+amendment is now in ADR 0019 as
+"[Amendment (2026-11-30): declaring a new optional property on an open
+schema](0019-schema-freeze-and-change-policy.md)". The mechanism was not improvised: ADR 0019
+already
 carries an `##### Amendment (2026-07-30)` subsection defining what "major bump" means pre-1.0, and
 `git log -S` puts it in commit `678e432` - the same commit as ADR 0020, the change that needed it.
-So the amendment belongs in ADR 0019's own text, landing in the PR that ratifies this ADR, rather
-than as a reading asserted here. ADR 0020's caution against "reinterpreting a policy inside the
-first change it governs" is a caution against the latter, which is why it wrote its amendment into
-ADR 0019 instead:
+So the amendment belongs in ADR 0019's own text, which is where it was written. ADR 0020's
+caution against "reinterpreting a policy inside the first change it governs" is a caution against
+a reading asserted in the new ADR, which is why it wrote its own amendment into ADR 0019 too. The
+operative sentence:
 
 > Class B also covers declaring a new optional property on a schema that does not restrict
 > additional properties, even though a document that already used that key with an undeclared

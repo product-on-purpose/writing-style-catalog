@@ -79,6 +79,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **CONTRIBUTING.md explains the entry bar and the review ladder.** It now covers the ADR 0009
   fields every entry needs, the distinctness test against `confusable_with`, and who may set each
   `review_status`. The PR template checks the same things.
+- **The schema change policy now says what class an additive property is on an open schema.**
+  ADR 0019's class B promised that "the accepted set only grows", which is false of every new
+  property on every schema here, because none of them restricts additional properties: a
+  document squatting an undeclared key validates today and stops once the key is declared. Read
+  strictly, that made the new-property limb of class B unreachable and contradicted ADR 0019's
+  own worked example. An amendment dated 2026-11-30 decides it explicitly - declaring a key the
+  schema never defined is class B, and only key-squatting documents are affected - with three
+  stated boundaries and a test pinning the open-schema premise over all six frozen schemas.
+  Changing the shape of a key the schema already declares is still class C.
 
 ### Fixed
 
