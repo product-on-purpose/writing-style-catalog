@@ -184,6 +184,14 @@ def find_leaks(text: str, terms: list[str]) -> list[str]:
 
 # Tokens shorter than this are too common to treat as evidence in a heading
 # ("a", "to", "log"); longer ones are the distinctive half of a compound id.
+#
+# This stays at 5 deliberately. Raising it to 6 would clear the `async-first`
+# false positive below, and it would also drop `elder`, `coach`, `toast`,
+# `email`, `notes`, `study` and fifteen other five-letter tokens from the
+# check - which are the words a self-naming title actually uses ("Toast for
+# Howard", "Email to the team"). That trades a visible refusal for a silent
+# leak, which is the direction this module's docstrings argue against. The
+# hyphen exemption in `find_heading_token_leaks` is the narrower fix.
 _HEADING_TOKEN_MIN = 5
 
 
@@ -191,6 +199,38 @@ def _heading_tokens(entry_id: str, fm: dict) -> list[str]:
     """Distinctive single words of an entry's id and name."""
     source = f"{entry_id} {fm.get('name') or ''}".lower().replace("-", " ")
     return sorted({w for w in re.findall(r"[a-z]+", source) if len(w) >= _HEADING_TOKEN_MIN})
+
+
+def _hyphen_adjacent(text: str, start: int, end: int) -> bool:
+    """Whether a match sits directly against a hyphen, with no space between."""
+    before = text[start - 1] if start > 0 else ""
+    after = text[end] if end < len(text) else ""
+    return before == "-" or after == "-"
+
+
+def find_heading_token_leaks(text: str, tokens: list[str]) -> list[str]:
+    """Heading-token hits, ignoring any that are half of a hyphenated compound.
+
+    One id word inside a hyphenated compound is ordinary prose, not the entry
+    naming itself. The `definitional` render on `async-standups` opens
+    `# What an async-first standup is`, where `first` is a token of
+    `first-principles-derivation` and names nothing; before this exemption that
+    pair could not be measured on that topic at all.
+
+    Both shapes that have actually leaked survive the exemption. The
+    `daily-standup` render opens `# Standup - Ana, 2026-05-14`, whose dash
+    carries spaces, so `standup` is still a hit. The `adr` render opens
+    `# ADR-0023: ...`, which the whole-id check catches; that check is separate
+    and stays strict, because a whole id in a title is never a coincidence.
+    """
+    hits = []
+    low = text.lower()
+    for token in tokens:
+        for m in re.finditer(r"\b" + re.escape(token) + r"\b", low):
+            if not _hyphen_adjacent(low, m.start(), m.end()):
+                hits.append(token)
+                break
+    return hits
 
 
 def find_heading_leaks(body: str, tokens: list[str]) -> list[str]:
@@ -210,7 +250,7 @@ def find_heading_leaks(body: str, tokens: list[str]) -> list[str]:
         m = _HEADING_RE.match(line)
         if not m:
             return []
-        return find_leaks(m.group("text"), tokens)
+        return find_heading_token_leaks(m.group("text"), tokens)
     return []
 
 
