@@ -307,12 +307,22 @@ median 2, max 9), the Gate 1 adversary set size (mean 7.34, max 15), judge promp
 real prompts (5,002 to 14,818 characters), the leak-check coverage (92 of 121 entries, 972 of
 1,452 cells), render body lengths over all 1,212 committed renders (mean 2,987 characters, p90
 5,120), `llm_instruction_phrasing` lengths (mean 699 characters), the 8-of-8 attribution result
-over four independent passage pairs, and the
-band's instability under presentation order.
+over four independent passage pairs, and the band's movement under presentation order, which a
+second run did not reproduce.
 
-**Fetched on 2026-11-26:** the OpenAI and Google per-token prices, from their pricing pages. The
-Anthropic prices are from the bundled API reference, dated 2026-11-03; they are the oldest input
-here and worth re-checking before anyone commits a budget.
+**Fetched on 2026-11-26, and not re-fetched:** the OpenAI and Google per-token prices, from their
+pricing pages. The Anthropic prices are from the bundled API reference, dated 2026-11-03; they are
+the oldest input here and worth re-checking before anyone commits a budget.
+
+**What the 2026-11-30 recount did and did not touch.** The repository figures above were
+re-measured against the tree, including a full re-run of the leak check over every declared pair
+on all twelve anchor topics. The prices were not re-fetched, so every dollar figure in this note is
+the 2026-11-26 per-comparison rate multiplied by the new comparison counts. That is a scaled
+number, not a measured one, and it is why the sweep table moved only from $3.26 to $3.34 when the
+catalog grew by three entries: three entries change no conclusion here, because a corpus 2.5
+percent larger cannot move a full sweep from cents into relevance. Anyone re-deriving these
+figures for an actual budget should re-measure them rather than scale them, and should re-fetch the
+prices first.
 
 **Estimated, and load-bearing:** the 4-characters-per-token conversion, which is an approximation
 and not a tokenizer count - a `count_tokens` pass over the real prompts would tighten every dollar

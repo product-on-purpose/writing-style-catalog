@@ -39,9 +39,10 @@ instrument rather than a well-written list, and it is cited in launch copy, in t
 documents, and in the README's claim that the distinctions are real.
 
 It is also a photograph. It was taken at 60 entries, with strong models at both ends, on eight
-pairs. Today the catalog holds 121 entries. **No individual entry carries a number.** Nothing
-recomputes when an entry is edited. If a future edit to `senior-consultant` collapsed it toward
-`pragmatic-architect`, every automated check in the repository would still pass: `validate.py`
+pairs. The catalog holds 121 entries as of 2026-11-30. **No individual entry carries a number.**
+Nothing recomputes when an entry is edited. If a future edit to `senior-consultant` collapsed
+it toward `pragmatic-architect`, every automated check in the repository would still pass:
+`validate.py`
 checks shape, substance of the pedagogical fields, referential integrity, and sample counts, and
 none of those can see a collapsed distinction.
 
@@ -380,14 +381,16 @@ change forward.
 
 ### Neutral
 
-- **The band scale is calibrated everywhere except `identical`.** The gate pilot's near-duplicate
-  probe produced `subtle` deliberately, and the first band-harness run produced `clear` and
-  `dramatic` but neither of the two lower bands. A second run has since produced `subtle` without
-  being aimed at it: the `grateful` tone has a `subtle` floor against both of its declared
-  neighbours, `celebratory` and `warm`, at 4/4 attribution each. So three of the four bands are now
-  observed in ordinary use, and only `identical` has never been seen outside a forced probe. That
-  matters for decision 4: `subtle` is the band the adherence-gate spec routes to mandatory human
-  review, and it now has a real occupant rather than a hypothetical one.
+- **The band scale is observed everywhere except `identical`, and `subtle` only recently.** The
+  gate pilot's near-duplicate probe produced `subtle` deliberately, and the first band-harness run
+  produced `clear` and `dramatic` but no `subtle` and no `identical`. Two independent runs on
+  2026-11-27 then produced `subtle` as a floor band for the `grateful` tone against both
+  `celebratory` and `warm`, and the two runs agreed on both pairings. So the band that would
+  matter most is now observed in production rather than only under a probe, which is what the
+  earlier draft of this section said was still missing. `identical` remains unobserved outside
+  a probe designed to force it, so the floor of the scale is still uncalibrated. That also bears
+  on decision 4: `subtle` is the band the adherence-gate spec routes to mandatory human review,
+  and it now has a real occupant rather than a hypothetical one.
 - `tools/gate_pilot.py` stays as it is. Its judge prompt offers three bands and cannot emit
   `dramatic`; it remains the calibrated instrument for N-way admission, and the field's producer is
   a separate module.
