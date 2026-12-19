@@ -1,7 +1,7 @@
 """Distinguishability band harness: compute a band for one entry against its
 declared `confusable_with` neighbor, from the renders already in the repo.
 
-This is the producer for the per-entry `distinguishability` field proposed in
+This is the producer for the per-entry `distinguishability` field accepted in
 ADR 0022 (per-entry distinguishability). It is deliberately narrower than
 `tools/gate_pilot.py`, which it does not replace:
 

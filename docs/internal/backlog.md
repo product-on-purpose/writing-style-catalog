@@ -102,7 +102,7 @@ Rows tagged **(re-checked 2026-11-29)** were counted from the repository at comm
 | Axis framing | **Four-axis, canonical** as of ADR 0018, with a 16-test regression guard. |
 | Marketplace | Listed in `product-on-purpose/agent-plugins`, pinned to the latest release tag; install resolves. The pin is authoritative there, not here (re-pin is runbook step 15), because a version copied into this table has drifted five releases before. |
 | Tests | 352 passing: 315 Python (`pytest`) + 37 node, which is 22 in `tests/gen-site.test.mjs` and 15 in `tests/agentic-harness.test.mjs`. The node suites run as named files, because `node --test tests/` fails on this layout. **(re-checked 2026-11-29)** |
-| ADRs | 21, all Accepted. ADR 0022 (per-entry distinguishability) is proposed in a pull request and is not counted here. **(re-checked 2026-11-29)** |
+| ADRs | 22, all Accepted. ADR 0022 (per-entry distinguishability) was accepted 2026-12-18; its field is not yet applied to the schema. **(re-checked 2026-12-18)** |
 | CI | Node 24; validate + validate-plugin + build-site + CodeQL + release automation. Dependency provenance (`npm audit signatures`) enforced at PR time since 2026-07-29. |
 
 ### v1.0 readiness gates (launch trigger, from the marketing plan)

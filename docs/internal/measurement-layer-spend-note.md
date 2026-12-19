@@ -149,7 +149,7 @@ in this note, and it is why "is it affordable" is the wrong question for all thr
 ## 3. Idea 2 - the gate as a one-directional ratchet
 
 **What it needs.** Three things, in dependency order: the `distinguishability` field (ADR 0022,
-proposed, unratified); a CI-callable judge, which means `tools/adherence-gate.py` actually calling
+accepted 2026-12-18, not yet applied to the schema); a CI-callable judge, which means `tools/adherence-gate.py` actually calling
 an API, a vendor key in GitHub Actions secrets, and retry and timeout handling; and a stored
 baseline per edge so "regressed" has a referent. The ratchet re-judges on every PR that touches an
 entry, so it also needs path filters, or Dependabot PRs will spend money judging nothing.
@@ -177,7 +177,8 @@ one entry's `confusable_with` block and blurring it against a different neighbor
 the repository would notice.
 
 **Trigger fired.** Publishing provenance-pinned distinguishability scores, the third of the
-factory spec's three. Arguably the first as well, if the ratchet is what makes a batch
+factory spec's three, which since 2026-12-18 reads as CI that recomputes or maintains scores
+through a vendor API - exactly what the ratchet is (ADR 0022 decision 6). Arguably the first as well, if the ratchet is what makes a batch
 hand-undrivable.
 
 **The honest blocker, and it is not money.** The band moved under presentation order in the first
@@ -275,7 +276,7 @@ is unmeasured. The study:
 
 **Then, in this order:**
 
-1. **Ratify ADR 0022 and populate the field by hand**, free, on the pairs that matter - the
+1. **Ratify ADR 0022 (done 2026-12-18) and populate the field by hand**, free, on the pairs that matter - the
    historically `subtle` ones and anything the de-dup audit flagged. This gets the value of idea 1
    with no spend and no CI.
 2. **Build the ratchet (idea 2) on a tiered cross-vendor judge**, once the variance study says how

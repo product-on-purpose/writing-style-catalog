@@ -376,7 +376,10 @@ def write_ledger(catalog, results):
              "`python tools/promote.py --reviewed <id>` and record the decision here; "
              "`draft` is always the honest fallback for one that should not ship. Entries "
              "are never relabelled upward to make a gate go green: if a reading is required "
-             "before a milestone and cannot be finished, the milestone slips.")
+             "before a milestone and cannot be finished, the milestone slips. An entry "
+             "whose recorded `distinguishability` floor band is `subtle` is read against "
+             "the neighbor that measurement names, and its row here names that neighbor "
+             "(ADR 0022 (per-entry distinguishability field), decision 4).")
     L.append("")
     flagged = sum(1 for _, f in results.items() if f)
     L.append(f"**Scope:** {len(results)} entries awaiting a maintainer reading "

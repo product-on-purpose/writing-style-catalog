@@ -164,4 +164,5 @@ rendered content. Full prompt: the spec.
 - **No paid CI:** the whole factory runs on in-session subagents + the cross-vendor
   judge, for free. The paid-automation decision is fenced to three triggers (a batch
   too large to hand-drive, unattended contributor-PR admission, or published
-  provenance-pinned distinguishability scores); none have fired.
+  provenance-pinned distinguishability scores, which since 2026-12-18 means CI that
+  recomputes those scores through a vendor API, per ADR 0022 decision 6); none have fired.

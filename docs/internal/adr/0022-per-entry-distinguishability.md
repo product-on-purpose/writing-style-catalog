@@ -35,9 +35,8 @@ being asserted here:
 
 - **Decision 3 (the ADR 0019 change class), ruled 2026-11-30: class B**, with the policy amended
   rather than read. The amendment lives in ADR 0019 as "Amendment (2026-11-30): declaring a new
-  optional property on an open schema". On 2026-12-18 the maintainer re-read it and kept its
-  general form: it covers declaring any new optional property on any open schema, not only this
-  one.
+  optional property on an open schema". On 2026-12-18 the maintainer ruled to keep its general
+  form: it covers declaring any new optional property on any open schema, not only this one.
 - **Decision 4 (the gate contradiction), ruled 2026-12-18: the field gates no `review_status`
   transition, and the gate spec's mandatory review of `subtle` entries stands.** It is met at the
   maintainer's `stable` reading, against the named neighbor. `adherence-gate-spec.md` carries a
@@ -271,7 +270,7 @@ entry migration and no contract-version bump.
 ### 4. The field does not gate `review_status`, and this contradicts the gate spec
 
 `adherence-gate-spec.md` says the score "is both the internal trust signal that drives the
-`review_status` tier and the public proof that is the moat". **This ADR proposes it drive
+`review_status` tier and the public proof that is the moat". **This ADR decides it drives
 neither tier transition, in v1:**
 
 - `machine-verified` keeps exactly the enforced checks ADR 0021 enumerated. A measured band is not
@@ -307,6 +306,12 @@ reading to reach `stable`, so the rule is met there: an entry whose recorded flo
 cover; it never decides the rung. `adherence-gate-spec.md` carries a dated note recording this, so
 the spec says it in its own text rather than through this ADR.
 
+**This moves the review later, and that is deliberate.** The gate spec placed its human review at
+Stage 5, before publish, so a `subtle` entry would have been read before it shipped. Under this
+ruling a `subtle` entry can ship as `machine-verified`, which already says "not read", and the
+neighbor reading happens when it is promoted to `stable`. The rule is written policy only for now:
+`tools/promote.py --reviewed` does not check a recorded band, so the ledger row is what holds it.
+
 ### 5. Who may write it, and the anti-gaming rule
 
 - **Tooling writes it, from a run record.** Hand-editing the object is prohibited by the same logic
@@ -332,7 +337,7 @@ the spec says it in its own text rather than through this ADR.
   open with a heading naming the entry; the harness strips it and then refuses to emit a packet
   whose passages still name either entry.
 
-### 6. Publishing the field fires one of the factory spec's three paid triggers
+### 6. Publishing the field touched one of the factory spec's three paid triggers, now narrowed
 
 `agentic-generation-spec.md` fences paid automation behind three triggers, none of which has ever
 fired. The third is "publishing provenance-pinned distinguishability scores". This ADR is that
