@@ -26,6 +26,7 @@ The unlock is to stop trusting that new entries steer a model and start *refusin
 - **The regression test.** A frozen golden set re-runs every CI; a sharpening edit that accidentally blurs a previously crisp pair fails the build.
 - **The de-duplication test.** Two entries that cannot produce distinguishable output are not two entries; they are one entry plus a `confusable_with` note. The gate refuses to mint near-synonyms to hit a vanity count.
 - **The public moat.** Each passing entry carries a recomputed per-entry `distinguishability` score written to frontmatter - a proof of quality no competitor catalog can fake, because faking it requires actually producing steerable instructions.
+  - *Amended 2026-12-18:* [ADR 0022 (per-entry distinguishability field)](../../adr/0022-per-entry-distinguishability.md) fixes this field's contract. It is written by tooling from a run record, it gates no `review_status` tier, and automatic recomputation waits on the paid trigger narrowed in `agentic-generation-spec.md`. See the note under "The output" below.
 
 The discipline this spec encodes: scale only behind a gate that refuses what it cannot tell apart, and treat a falling pass-rate as a stop signal rather than a knob to loosen.
 
@@ -137,6 +138,8 @@ A held-out reference the generator and judge **never** see as training data or f
 ### The output
 
 For each candidate: **ADMIT or REJECT, plus the judge rationale**, and on admit, a **recomputed per-entry `distinguishability` score written to frontmatter** (band plus the attribution result and the model tiers it held on). The score is both the internal trust signal that drives the `review_status` tier and the public proof that is the moat. It is recomputed, never hand-set, so it cannot be gamed by editing a YAML field.
+
+> **Amended 2026-12-18 by [ADR 0022 (per-entry distinguishability field)](../../adr/0022-per-entry-distinguishability.md), decision 4.** The score no longer drives the `review_status` tier. `machine-verified` keeps the enforced checks of ADR 0021, and `stable` keeps meaning that the maintainer read the entry. The rule that `subtle` passers route to mandatory human review (Gate 1 and the thresholds table) stands. It is met at the maintainer's `stable` reading: an entry whose recorded floor band is `subtle` is read against the neighbor the measurement names, and its row in `docs/internal/review-ledger.md` names that neighbor. The field's shape and its "tooling writes it, never hand-set" rule are fixed by ADR 0022.
 
 ## Thresholds (concrete, pilot-tunable)
 

@@ -88,6 +88,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   schema never defined is class B, and only key-squatting documents are affected - with three
   stated boundaries and a test pinning the open-schema premise over all six frozen schemas.
   Changing the shape of a key the schema already declares is still class C.
+- **ADR 0022 fixes the contract for a per-entry `distinguishability` measurement, without
+  applying it.** The accepted ADR defines an optional frontmatter object recording one blind,
+  dated measurement of an entry against one declared neighbor on one anchor topic: score, trial
+  count, floor band, judge, generator and date. Tooling writes it from a run record and it is
+  never hand-set. It gates no `review_status` tier, but an entry whose recorded floor is `subtle`
+  must be read against that neighbor before it can be `stable`. Publishing hand-produced bands
+  does not fire the factory's paid-automation trigger; only CI that recomputes scores through a
+  vendor API would. No schema or entry changes yet: the sub-schema is added in a later class B
+  change, when the first measurement is ready to record. A costed note on the paid half of the
+  measurement layer ships alongside it.
 
 ### Fixed
 

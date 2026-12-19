@@ -31,6 +31,15 @@ preserve both. Three standing principles:
    is fenced to three triggers and has never fired: a batch too large to hand-drive,
    admitting unattended outside-contributor PRs, or publishing provenance-pinned
    distinguishability scores.
+
+   *Amended 2026-12-18 by ADR 0022 (per-entry distinguishability field), decision 6:*
+   the third trigger fires on **CI that recomputes or maintains distinguishability
+   scores by calling a vendor API**, the ratchet that re-judges an entry when it or a
+   neighbor changes. Publishing a hand-produced, dated band on an entry, written by
+   tooling from a run record with an in-session judge, does not fire it. Read
+   literally, the old wording covered both. The narrowing is written here rather than
+   asserted in ADR 0022, so the trigger means what its own text says. Costs are in
+   `docs/internal/measurement-layer-spend-note.md`.
 3. **Drafts are reversible; stable is earned.** New entries start `review_status:
    draft`. Leaving `draft` for `machine-verified` carries a hard cost (Gate 2: render on
    all 12 anchor topics); `stable` is a maintainer decision made after reading the entry

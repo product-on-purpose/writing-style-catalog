@@ -2,7 +2,7 @@
 adr_id: "0022"
 title: "Record a per-entry distinguishability measurement in entry frontmatter"
 date: 2026-11-26
-status: Proposed
+status: Accepted
 supersedes_context: >
   Does not supersede an existing ADR. It writes the data contract for the per-entry
   `distinguishability` score that `adherence-gate-spec.md` already specifies as a Gate 1 output
@@ -24,15 +24,27 @@ related:
 
 ## Status
 
-**Proposed (2026-11-26).** Not in effect. The schema is frozen by ADR 0019, so the field it
-describes exists nowhere yet: no schema and no `ENTRY.md` has been changed by this document or by
-the ruling below. Ratification is the maintainer's.
+**Accepted (2026-12-18)**, ratified by the maintainer. Proposed 2026-11-26. Accepting this ADR
+fixes the contract; it does not apply it. The schema is frozen by ADR 0019, and no schema and no
+`ENTRY.md` has been changed by this document. Adding the sub-schema in the appendix to
+`entry.universal.schema.json` is a separate class B change, made when the first measurement is
+ready to be recorded.
 
-**Decision 3 (the ADR 0019 change class) was ruled on 2026-11-30: class B**, with the policy
-amended rather than read. The amendment lives in ADR 0019 as "Amendment (2026-11-30): declaring a
-new optional property on an open schema"; decision 3 here is the argument behind it, counter-case
-included. **Decision 4 and decision 6 remain open**, and they are the two that genuinely need a
-person rather than a reading. The document stays `Proposed` until they are answered.
+The maintainer's rulings, each of which changed the text of the document it touched rather than
+being asserted here:
+
+- **Decision 3 (the ADR 0019 change class), ruled 2026-11-30: class B**, with the policy amended
+  rather than read. The amendment lives in ADR 0019 as "Amendment (2026-11-30): declaring a new
+  optional property on an open schema". On 2026-12-18 the maintainer re-read it and kept its
+  general form: it covers declaring any new optional property on any open schema, not only this
+  one.
+- **Decision 4 (the gate contradiction), ruled 2026-12-18: the field gates no `review_status`
+  transition, and the gate spec's mandatory review of `subtle` entries stands.** It is met at the
+  maintainer's `stable` reading, against the named neighbor. `adherence-gate-spec.md` carries a
+  dated note saying so.
+- **Decision 6 (the paid trigger), ruled 2026-12-18: ratify the field and leave the trigger
+  unfired.** `agentic-generation-spec.md` carries a dated amendment narrowing trigger 3 to CI that
+  recomputes or maintains scores through a vendor API.
 
 ## Context
 
@@ -282,10 +294,18 @@ Three reasons, the first two of which are new information since the gate spec wa
    verified what. Adding a second axis of trust to the same enum re-creates the overloading it
    removed.
 
-What the field does instead is **inform**: a `subtle` band is a maintenance signal and a review
-priority, which is exactly the use frontier idea 1 claims for it ("a maintenance signal rather
-than a buried footnote"). Promoting it to a gate is a later ADR, and should be written after the
-ratchet exists and the variance is known.
+What the field does instead is **inform**, which is the use frontier idea 1 claims for it ("a
+maintenance signal rather than a buried footnote"). Promoting it to a gate is a later ADR, and
+should be written after the ratchet exists and the variance is known.
+
+**One rule from the gate spec survives, and it is not a gate on the number.** The gate spec routes
+`subtle` passers to mandatory human review, and the ruling of 2026-12-18 keeps that rule rather
+than softening it into a review priority. Under ADR 0021 every entry already needs a maintainer's
+reading to reach `stable`, so the rule is met there: an entry whose recorded floor band is
+`subtle` is read **against the neighbor the measurement names**, and its row in
+`docs/internal/review-ledger.md` names that neighbor. The number decides what the reading must
+cover; it never decides the rung. `adherence-gate-spec.md` carries a dated note recording this, so
+the spec says it in its own text rather than through this ADR.
 
 ### 5. Who may write it, and the anti-gaming rule
 
@@ -329,10 +349,17 @@ The answer splits the thing the trigger names:
   on a model release is CI work, and CI cannot call an in-session subagent. That is the ratchet,
   and it fires the trigger.
 
-**Recommendation: ratify the field now and leave the trigger unfired.** The field is useful as a
+**Ruled 2026-12-18: ratify the field now and leave the trigger unfired.** The field is useful as a
 hand-produced, dated record; it is strictly more useful once CI maintains it; and the second thing
 is a spending decision that should be made against the costed note, not implied by accepting a
 schema shape.
+
+The trigger's own words, "publishing provenance-pinned distinguishability scores", read literally
+cover hand-produced scores too. So the split above is a narrowing of the trigger, not a reading of
+it, and it is written where the trigger lives: `agentic-generation-spec.md` carries a dated
+amendment saying trigger 3 fires on CI that recomputes or maintains scores by calling a vendor
+API, and not on publishing hand-produced, dated bands. This is the same move decision 3 made with
+ADR 0019, for the same reason.
 
 ### 7. What the number means, stated on the entry
 
@@ -427,7 +454,9 @@ change forward.
   earlier draft of this section said was still missing. `identical` remains unobserved outside
   a probe designed to force it, so the floor of the scale is still uncalibrated. That also bears
   on decision 4: `subtle` is the band the adherence-gate spec routes to mandatory human review,
-  and it now has a real occupant rather than a hypothetical one.
+  and it now has a real occupant rather than a hypothetical one. Under the 2026-12-18 ruling,
+  once a `subtle` floor is recorded on `grateful`, its `stable` reading has to be a reading
+  against the neighbor that measurement names.
 - `tools/gate_pilot.py` stays as it is. Its judge prompt offers three bands and cannot emit
   `dramatic`; it remains the calibrated instrument for N-way admission, and the field's producer is
   a separate module.
@@ -437,7 +466,8 @@ change forward.
 
 ## Appendix: the proposed sub-schema
 
-Not applied. Shown so that ratification is a decision about concrete text.
+Not applied. Shown so that ratification is a decision about concrete text, and ratified as that
+text on 2026-12-18. Applying it is the separate class B change described in the Status section.
 
 ```json
 "distinguishability": {
