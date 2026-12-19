@@ -6,7 +6,7 @@
 >
 > Regenerate packets with `python tools/review_packet.py`.
 
-**Rule:** an entry may only be `stable` after a maintainer has read it. Until then it carries `machine-verified`: it passes every enforced check and has not been read (ADR 0021). Promote a read entry with `python tools/promote.py --reviewed <id>` and record the decision here; `draft` is always the honest fallback for one that should not ship. Entries are never relabelled upward to make a gate go green: if a reading is required before a milestone and cannot be finished, the milestone slips.
+**Rule:** an entry may only be `stable` after a maintainer has read it. Until then it carries `machine-verified`: it passes every enforced check and has not been read (ADR 0021). Promote a read entry with `python tools/promote.py --reviewed <id>` and record the decision here; `draft` is always the honest fallback for one that should not ship. Entries are never relabelled upward to make a gate go green: if a reading is required before a milestone and cannot be finished, the milestone slips. An entry whose recorded `distinguishability` floor band is `subtle` is read against the neighbor that measurement names, and its row here names that neighbor (ADR 0022 (per-entry distinguishability field), decision 4).
 
 **Scope:** 98 entries awaiting a maintainer reading (`review_status: machine-verified`). 3 carry at least one flag.
 

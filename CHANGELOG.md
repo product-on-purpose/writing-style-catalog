@@ -79,6 +79,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **CONTRIBUTING.md explains the entry bar and the review ladder.** It now covers the ADR 0009
   fields every entry needs, the distinctness test against `confusable_with`, and who may set each
   `review_status`. The PR template checks the same things.
+- **The schema change policy now says what class an additive property is on an open schema.**
+  ADR 0019's class B promised that "the accepted set only grows", which is false of every new
+  property on every schema here, because none of them restricts additional properties: a
+  document squatting an undeclared key validates today and stops once the key is declared. Read
+  strictly, that made the new-property limb of class B unreachable and contradicted ADR 0019's
+  own worked example. An amendment dated 2026-11-30 decides it explicitly - declaring a key the
+  schema never defined is class B, and only key-squatting documents are affected - with three
+  stated boundaries and a test pinning the open-schema premise over all six frozen schemas.
+  Changing the shape of a key the schema already declares is still class C.
+- **ADR 0022 fixes the contract for a per-entry `distinguishability` measurement, without
+  applying it.** The accepted ADR defines an optional frontmatter object recording one blind,
+  dated measurement of an entry against one declared neighbor on one anchor topic: score, trial
+  count, floor band, judge, generator and date. Tooling writes it from a run record and it is
+  never hand-set. It gates no `review_status` tier, but an entry whose recorded floor is `subtle`
+  must be read against that neighbor before it can be `stable`. Publishing hand-produced bands
+  does not fire the factory's paid-automation trigger; only CI that recomputes scores through a
+  vendor API would. No schema or entry changes yet: the sub-schema is added in a later class B
+  change, when the first measurement is ready to record. A costed note on the paid half of the
+  measurement layer ships alongside it.
 
 ### Fixed
 

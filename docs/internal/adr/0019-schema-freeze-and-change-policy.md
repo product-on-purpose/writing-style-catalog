@@ -122,6 +122,40 @@ that validates today still validates, and the accepted set only grows.
 **Requires:** a minor version bump and a `CHANGELOG.md` note. An ADR only if it introduces a
 new concept rather than a field.
 
+##### Amendment (2026-11-30): declaring a new optional property on an open schema
+
+The second sentence above - "every document that validates today still validates, and the
+accepted set only grows" - is false of **every** new property on **every** schema in this
+repository, because none of them restricts additional properties. A document that squats an
+undeclared key with any shape validates today, and declaring that key with a type stops it. On
+the strict reading the new-property limb of class B is therefore unreachable here, which
+contradicts this ADR's own decision 3, where `family` on styles and tones is named as "a class B
+change followed later by a class C tightening".
+
+Deciding it explicitly instead: **class B also covers declaring a new optional property on a
+schema that does not restrict additional properties, even though a document that already used
+that key with an undeclared shape may stop validating. Only documents that squatted the key are
+affected, and they relied on no contract.**
+
+Three boundaries, so this does not widen past what was decided:
+
+- It covers **declaring** a key the schema never defined. Changing the shape of a key the schema
+  already declares is narrowing, and stays class C.
+- It is conditional on the schemas staying open.
+  `tests/test_schema_change_policy.py::test_no_frozen_schema_restricts_additional_properties`
+  pins that premise over all six frozen schemas. If a later change sets `additionalProperties`
+  or `unevaluatedProperties`, that test fails and this amendment has to be reread rather than
+  inherited.
+- The compatibility test in this ADR is otherwise unchanged. A key-squatting document is the one
+  exception to "either direction is a compatibility event", and it is an exception because the
+  contract never described the key, not because the local corpus happens not to use it.
+
+First applied to the optional `distinguishability` object proposed by
+[ADR 0022](0022-per-entry-distinguishability.md), whose decision 3 argues the case in full,
+including the case against. Written here rather than asserted there, for the reason ADR 0020
+gave when it amended this ADR: reinterpreting a policy inside the first change it governs is how
+policies quietly stop meaning anything.
+
 #### Class C - Breaking, or unclear
 
 A new required property; removing or renaming a property; narrowing a type, `enum`, `pattern`,
