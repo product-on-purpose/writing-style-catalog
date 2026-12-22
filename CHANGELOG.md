@@ -64,10 +64,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- **Dependency bumps:** `@astrojs/starlight` 0.41.7 to 0.43.1, `@astrojs/mdx` 7.0.5 to 8.1.6,
-  `astro` 7.3.5 to 7.4.12, `@astrojs/markdown-remark` 7.3.1 to 7.3.9, and `astro-mermaid` 2.1.0
-  to 2.2.0, all in `/site`; the `softprops/action-gh-release` action 3.0.3 to 3.0.4 in the
-  release workflows; and the `pytest` dev requirement to `>=9.2.0`. Starlight 0.42
+- **Dependency bumps:** `@astrojs/starlight` 0.41.7 to 0.43.3, `@astrojs/mdx` 7.0.5 to 8.2.0,
+  `astro` 7.3.5 to 7.5.2, `@astrojs/markdown-remark` 7.3.1 to 7.3.10, `astro-mermaid` 2.1.0
+  to 2.2.2, and `sharp` 0.35.5 to 0.35.6, all in `/site`; the `softprops/action-gh-release`
+  action 3.0.3 to 3.0.6 in the release workflows; and the `pytest` dev requirement to `>=9.2.0`. Starlight 0.42
   requires mdx 8, so the two moved together. The only visible change on the docs site is a
   "Menu" label on the mobile navigation button.
 - **The docs site needs Node.js 22.23.4 or later to build.** `site/package.json` now declares
