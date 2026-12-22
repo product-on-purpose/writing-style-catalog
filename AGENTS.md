@@ -54,11 +54,12 @@ The 60 entries shipped in v0.1.0 were set to `stable` as the initial baseline, a
 
 1. Create a new folder: `taxonomy/<axis>/<kebab-case-id>/`
 2. Create `ENTRY.md` inside that folder
-3. Add the required frontmatter fields (see CONTRIBUTING.md for the full list)
+3. Add the required frontmatter fields (see CONTRIBUTING.md for the full list), following the schema in `schemas/<axis>.schema.json`. Cross-references (`pairs_well_with`, `avoid_with`, `confusable_with`) must use IDs that already exist in the catalog
 4. Write the entry body: definition sentence, "When to use" bullets, "Instruction block" section, optional "Do not use when" section
 5. Add at least one example file (vertical slice preferred)
-6. Run `python tools/validate.py` and confirm it passes
-7. Commit with a Conventional Commits message: `feat(taxonomy): add <entry-id> <axis> entry`
+6. Run `python tools/validate.py` - every check must pass
+7. Run `python tools/build-indexes.py` to update the indexes
+8. Commit with a Conventional Commits message: `feat(taxonomy): add <entry-id> <axis> entry`
 
 ---
 
@@ -88,15 +89,27 @@ the step-by-step promotion and release steps are in
 
 ---
 
-## Validation
-
-Always run validation before committing:
+## Key Commands
 
 ```bash
+# Validate all entries (run before every commit)
 python tools/validate.py
+
+# Rebuild taxonomy.json (run after adding/editing entries)
+python tools/build-indexes.py
+
+# Generate the docs site pages from the catalog (after editing taxonomy/ or examples/)
+node scripts/gen-site.mjs
+
+# Build the site locally (runs the generator, then astro build)
+cd site && npm run build
 ```
 
-This checks frontmatter completeness, schema conformance, no em-dash/en-dash characters, valid `review_status` values, and resolving cross-references.
+Use the **Conventional Commits** format for all commits.
+
+## Validation
+
+`python tools/validate.py` checks frontmatter completeness, schema conformance, no em-dash/en-dash characters, valid `review_status` values, and resolving cross-references.
 
 ---
 
