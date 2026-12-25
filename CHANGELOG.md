@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Removed
+
+- **The quality tier.** `library.json` no longer declares a `tier` for the plugin or for any skill,
+  because `agent-skills-toolkit` has retired its tiers. The plugin now passes the toolkit's 13 core
+  rules, and the new `askit.config.json` keeps U4 (a component's name equals its folder name) as a
+  blocking rule. `scripts/validate-plugin-manifest.mjs` no longer requires a tier, and it fails if a
+  retired tier value comes back. The Standard edition pin moves from 0.17 to 0.18. The skills behave
+  the same.
+
 ### Added
 
 - **Diff-pair pages flip the varied axis.** A diff-pair holds the topic constant and varies one

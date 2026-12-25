@@ -26,7 +26,8 @@ import { dirname, join } from "node:path";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const PLUGIN_NAME = "writing-style-catalog";
 const SEMVER_RE = /^\d+\.\d+\.\d+$/;
-const TIERS = ["universal", "convergent", "advanced"];
+// The toolkit retired its tiers. These values must not come back into library.json.
+const RETIRED_TIERS = ["universal", "convergent", "advanced"];
 const STATUSES = ["active", "deprecated", "experimental"];
 
 const errors = [];
@@ -71,7 +72,7 @@ function readSkillFrontmatter(absPath) {
 // --- library.json: the canonical manifest (family Standard, Section 5) ---
 const library = readJson("library.json");
 if (library) {
-  for (const field of ["name", "version", "description", "standard", "tier"]) {
+  for (const field of ["name", "version", "description", "standard"]) {
     if (typeof library[field] !== "string" || library[field].trim() === "") {
       fail(`library.json: field \`${field}\` must be a non-empty string`);
     }
@@ -82,8 +83,8 @@ if (library) {
   if (typeof library.version === "string" && !SEMVER_RE.test(library.version)) {
     fail(`library.json: version must be SemVer X.Y.Z (got ${JSON.stringify(library.version)})`);
   }
-  if (typeof library.tier === "string" && !TIERS.includes(library.tier)) {
-    fail(`library.json: tier must be one of ${TIERS.join("|")} (got ${JSON.stringify(library.tier)})`);
+  if (RETIRED_TIERS.includes(library.tier)) {
+    fail(`library.json: tier ${JSON.stringify(library.tier)} is retired; remove the \`tier\` field`);
   }
   if (expectVersion && library.version !== expectVersion) {
     fail(`library.json: version ${JSON.stringify(library.version)} does not match expected ${JSON.stringify(expectVersion)}`);
@@ -106,8 +107,8 @@ if (library) {
       if (!SEMVER_RE.test(entry.version ?? "")) {
         fail(`${label}: version must be SemVer X.Y.Z (got ${JSON.stringify(entry.version)})`);
       }
-      if (!TIERS.includes(entry.tier)) {
-        fail(`${label}: tier must be one of ${TIERS.join("|")} (got ${JSON.stringify(entry.tier)})`);
+      if (RETIRED_TIERS.includes(entry.tier)) {
+        fail(`${label}: tier ${JSON.stringify(entry.tier)} is retired; remove the \`tier\` field`);
       }
       if (!STATUSES.includes(entry.status)) {
         fail(`${label}: status must be one of ${STATUSES.join("|")} (got ${JSON.stringify(entry.status)})`);
@@ -194,7 +195,7 @@ if (existsSync(join(ROOT, ".claude-plugin/marketplace.json"))) {
 }
 
 // --- every skill's SKILL.md must carry name + description + metadata.version,
-//     and its name must equal its parent directory (Bronze: name == dir) ---
+//     and its name must equal its parent directory (the toolkit's U4 rule: name == dir) ---
 const skillsDir = join(ROOT, "skills");
 if (existsSync(skillsDir)) {
   for (const name of readdirSync(skillsDir)) {
