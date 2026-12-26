@@ -57,11 +57,11 @@ reinventing them:
 - **Fleet orchestration** (owned by `agent-plugins/docs/internal/orchestration/`): how
   consistent changes roll across the four repos. WSC conforms to the consistency specs (CI
   shape, folder structure, page formatting, processes).
-- **The Bronze/Silver/Gold Standard** (owned by `agent-skills-toolkit`): the
-  plugin-engineering quality bar. WSC is graded by, and consumes, that grader.
+- **The plugin Standard** (owned by `agent-skills-toolkit`): the
+  plugin-engineering rules. WSC passes the agent-skills-toolkit core rules.
 
 What is genuinely WSC-only, and must not be confused with the above, is the **content
-adherence gate.** The Standard grades plugin *engineering* quality (does the plugin have the
+adherence gate.** The Standard checks plugin *engineering* quality (does the plugin have the
 right files, CI, manifests). The adherence gate grades *content* quality (are the writing
 entries provably distinguishable). No sibling repo has the latter, and there is nothing in
 the family to reconcile it against. The gate is WSC's distinctive contribution.

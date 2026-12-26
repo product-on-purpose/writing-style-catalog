@@ -30,7 +30,8 @@ taxonomy/ + examples/        source of truth, directly maintained
 | `site/` | The Astro app (Pattern S): `astro.config.mjs`, `package.json`, `src/` (`components/`, `styles/`, `content.config.ts`, `content/docs/`), `public/`. | Build | Developer |
 | `docs/` | Governance only: `internal/` (ADRs, notes) and `superpowers/` (specs, plans). Not built by Astro; site content lives in `site/src/content/docs/`. | Governance | Maintainer |
 | `taxonomy.json` | Generated machine index of the catalog (from `tools/build-indexes.py`). | Generated | Agent / downstream |
-| `library.json` | Canonical plugin manifest (family Standard, Section 5): name, version, declared tier, Standard pin, and the component index. | Source of truth | Agent / downstream |
+| `library.json` | Canonical plugin manifest (family Standard, Section 5): name, version, Standard pin, and the component index. | Source of truth | Agent / downstream |
+| `askit.config.json` | Settings for the `agent-skills-toolkit` check: the profile, and U4 (a skill's name equals its folder name) set to block. | Source of truth | Developer |
 | `.claude-plugin/` | Claude Code native manifest (`plugin.json`), kept consistent with the canonical root `library.json`. | Distribution | Agent |
 | `skills/` | Three skills: `writing-instruction-builder` (compose from known axis values), `style-profile` (capture a personal default), `entry-recommender` (recommend a combination for a described situation). | Source of truth | Agent / end user |
 | `.github/` | CI workflows and issue templates. | Build | Maintainer |
