@@ -7,15 +7,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Removed
-
-- **The quality tier.** `library.json` no longer declares a `tier` for the plugin or for any skill,
-  because `agent-skills-toolkit` has retired its tiers. The plugin now passes the toolkit's 13 core
-  rules, and the new `askit.config.json` keeps U4 (a component's name equals its folder name) as a
-  blocking rule. `scripts/validate-plugin-manifest.mjs` no longer requires a tier, and it fails if a
-  retired tier value comes back. The Standard edition pin moves from 0.17 to 0.18. The skills behave
-  the same.
-
 ### Added
 
 - **Diff-pair pages flip the varied axis.** A diff-pair holds the topic constant and varies one
@@ -151,10 +142,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **The Add an Entry guide said promotion goes from `draft` to `stable`.** Tooling promotes a
   draft to `machine-verified`; only the maintainer moves an entry to `stable`.
 
-- **The README version badge said 0.12.0.** It now says 0.15.0. It had been missed in three
-  release-prep commits. `scripts/validate-plugin-manifest.mjs` now fails when the badge, the
+- **The README version is now checked.** The badge said 0.12.0 through three releases, and 0.15.1
+  corrected it. `scripts/validate-plugin-manifest.mjs` now fails when the badge, the
   "Early and experimental" callout, or the Project status line differs from the version in
   `library.json`, so the required `validate` CI job catches the next miss.
+
+## [0.15.1] - 2026-12-25
+
+A patch release that removes the plugin's quality tier. `agent-skills-toolkit`, the tool that
+checks the plugin's structure, is retiring its Bronze, Silver, and Gold tiers. This release was cut
+from 0.15.0. Its only other change is the README version badge, which still said 0.12.0.
+
+### Removed
+
+- **The quality tier.** `library.json` no longer declares a `tier` for the plugin or for any skill,
+  because `agent-skills-toolkit` is retiring its tiers. The plugin now passes the toolkit's 13 core
+  rules, and the new `askit.config.json` keeps U4 (a skill's name equals its folder name) as a
+  blocking rule. `scripts/validate-plugin-manifest.mjs` no longer requires a tier, and it fails if a
+  `tier` field comes back. The Standard edition pin moves from 0.17 to 0.18. The skills behave
+  the same.
 
 ## [0.15.0] - 2026-10-28
 

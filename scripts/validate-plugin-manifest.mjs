@@ -26,8 +26,6 @@ import { dirname, join } from "node:path";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const PLUGIN_NAME = "writing-style-catalog";
 const SEMVER_RE = /^\d+\.\d+\.\d+$/;
-// The toolkit retired its tiers. These values must not come back into library.json.
-const RETIRED_TIERS = ["universal", "convergent", "advanced"];
 const STATUSES = ["active", "deprecated", "experimental"];
 
 const errors = [];
@@ -83,8 +81,9 @@ if (library) {
   if (typeof library.version === "string" && !SEMVER_RE.test(library.version)) {
     fail(`library.json: version must be SemVer X.Y.Z (got ${JSON.stringify(library.version)})`);
   }
-  if (RETIRED_TIERS.includes(library.tier)) {
-    fail(`library.json: tier ${JSON.stringify(library.tier)} is retired; remove the \`tier\` field`);
+  // agent-skills-toolkit is retiring its quality tiers, so the field must not come back.
+  if ("tier" in library) {
+    fail("library.json: quality tiers are retired; remove the `tier` field");
   }
   if (expectVersion && library.version !== expectVersion) {
     fail(`library.json: version ${JSON.stringify(library.version)} does not match expected ${JSON.stringify(expectVersion)}`);
@@ -107,8 +106,8 @@ if (library) {
       if (!SEMVER_RE.test(entry.version ?? "")) {
         fail(`${label}: version must be SemVer X.Y.Z (got ${JSON.stringify(entry.version)})`);
       }
-      if (RETIRED_TIERS.includes(entry.tier)) {
-        fail(`${label}: tier ${JSON.stringify(entry.tier)} is retired; remove the \`tier\` field`);
+      if ("tier" in entry) {
+        fail(`${label}: quality tiers are retired; remove the \`tier\` field`);
       }
       if (!STATUSES.includes(entry.status)) {
         fail(`${label}: status must be one of ${STATUSES.join("|")} (got ${JSON.stringify(entry.status)})`);
