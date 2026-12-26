@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.15.1] - 2026-12-25
+
+A patch release that removes the plugin's quality tier. `agent-skills-toolkit`, the tool that
+checks the plugin's structure, is retiring its Bronze, Silver, and Gold tiers. This release was cut
+from 0.15.0. Its only other change is the README version badge, which still said 0.12.0.
+
+### Removed
+
+- **The quality tier.** `library.json` no longer declares a `tier` for the plugin or for any skill,
+  because `agent-skills-toolkit` is retiring its tiers. The plugin now passes the toolkit's 13 core
+  rules, and the new `askit.config.json` keeps U4 (a skill's name equals its folder name) as a
+  blocking rule. `scripts/validate-plugin-manifest.mjs` no longer requires a tier, and it fails if a
+  `tier` field comes back. The Standard edition pin moves from 0.17 to 0.18. The skills behave
+  the same.
+
 ## [0.15.0] - 2026-10-28
 
 The marketer release. The catalog gains its first voice for writing that sells: landing pages,
